@@ -1,4 +1,4 @@
-//  Ergänzungen - basierend auf unten veröffentlichtem Sketch                           MiHo 2026-10-30
+//  Ergänzungen - basierend auf unten veröffentlichtem Sketch                           MiHo 2026-12-10
 //  https://simandit.de/simwiki/doku.php?id=modellbahn:umbauten:dcc-dekoder
 //  ACK-Rückmeldung für CV-Lesen am Programmiergleis (PT) mit Zusatz-Schaltung an PB3 (AUX2) möglich
 //	zuschaltbare zusätzliche Last von 60mA (z.B. Lastwiderstand) notwendig
@@ -25,6 +25,7 @@
 //      Bit5=1 aus, wenn rückwärts
 //  CV51, CV52, CV53 Dimmwert für LV, LR, AUX1, default 15, PB3 (AUX2) kann kein PWM
 //      Bit0 ... Bit4  (0 ... 31) 1=dunkel bis 31=volle Helligkeit, 0 wird auf 1 gesetzt
+//  CV64 Sub-Versionsnummer
 //
 //  Erst-Initialisierung bei unprogrammiertem EEPROM
 //  --------------------------------------------------------------------------------------------
@@ -58,12 +59,13 @@
 
 #include <NmraDcc.h>
 
+#define MAN_VERSION       30    // used in init call, is read in CV#7
+#define SUB_VERSION       10
+
 //define the destination board
 //#define UNO
 //#define PCB_10
 #define PCB_11
-
-#define MAN_VERSION       30    // used in init call, is read in CV#7
 
 #ifdef UNO
   #define DCC_PIN         2     // DCC-Signal
@@ -97,10 +99,10 @@
 // CVs 38-42 control outputs 4-11
 // CVs 43-46 control outputs 7-14
 //
-// Beispiel Kuehn-125 (6 outputs)
-// CVs 33-37, Bit0 (1), Bit1 (2), Bit2 (4)      steuern Ausgänge 1-3 mit F0-F4
-// CVs 38-42, Bit5 (32), Bit6 (64), Bit7 (128)  steuern Ausgänge 1-3 mit F5-F8
-// CVs 43-46, Bit2 (4), Bit3 (8), Bit4 (16)     steuern Ausgänge 1-3 mit F9-F12
+// orientiert an Kuehn-125 (4 von 6 outputs)
+// CVs 33-37, Bit0 (1), Bit1 (2), Bit2 (4), Bit3 (8)      steuern Ausgänge 1-4 mit F0V, F0R, F1-F3
+// CVs 38-42, Bit5 (32), Bit6 (64), Bit7 (128), Bit0 (1)  steuern Ausgänge 1-4 mit F4-F8
+// CVs 43-46, Bit2 (4), Bit3 (8), Bit4 (16), Bit5 (32)    steuern Ausgänge 1-4 mit F9-F12
 //
 // CVs 49, 50 für Lichteffekte Ausgänge LV, LR: 
 //    Bit7 (128) Funktion schaltet immer
@@ -127,6 +129,8 @@
 #define CV_F10_MAP   44
 #define CV_F11_MAP   45
 #define CV_F12_MAP   46
+
+#define CV_SUB_VERSION   64
 
 #define F0_F_MAP_DEFAULT 1
 #define F0_R_MAP_DEFAULT 2
@@ -174,6 +178,7 @@ CVPair FactoryDefaultCVs[] = {
   {CV_LV_DIM, 15},
   {CV_LR_DIM, 15},
   {CV_AUX1_DIM, 15},
+  {CV_SUB_VERSION,SUB_VERSION},
 
 // ONLY uncomment 1 CV_29_CONFIG line below as approprate
 //  {CV_29_CONFIG,                                      0},   // Short Address 14 Speed Steps
