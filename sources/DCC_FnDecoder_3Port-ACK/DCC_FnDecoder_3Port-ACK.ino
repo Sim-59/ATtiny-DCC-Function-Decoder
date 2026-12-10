@@ -1,4 +1,4 @@
-//  Ergänzungen - basierend auf unten veröffentlichtem Sketch                           MiHo 2026-10-30
+//  Ergänzungen - basierend auf unten veröffentlichtem Sketch                           MiHo 2026-12-10
 //  https://simandit.de/simwiki/doku.php?id=modellbahn:umbauten:dcc-dekoder
 //  ACK-Rückmeldung für CV-Lesen am Programmiergleis (PT) Hardware/Funktion hinzugefügt
 //  ehemalige Funktion F2 an PB3 entfällt dafür
@@ -24,6 +24,7 @@
 //      Bit5=1 aus, wenn rückwärts
 //  CV51, CV52, CV53 Dimmwert für LV, LR, AUX1, default 15
 //      Bit0 ... Bit4  (0 ... 31) 1=dunkel bis 31=volle Helligkeit, 0 wird auf 1 gesetzt
+//  CV64 Sub-Versionsnummer
 //
 //  Erst-Initialisierung bei unprogrammiertem EEPROM
 //  --------------------------------------------------------------------------------------------
@@ -60,6 +61,7 @@
 //#define UNO
 
 #define MAN_VERSION       20    // used in init call, is read in CV#7
+#define SUB_VERSION       10
 
 #ifdef UNO
   #define DCC_PIN         2
@@ -113,6 +115,8 @@
 #define CV_F11_MAP   45
 #define CV_F12_MAP   46
 
+#define CV_SUB_VERSION   64
+
 #define F0_F_MAP_DEFAULT 1
 #define F0_R_MAP_DEFAULT 2
 #define F1_MAP_DEFAULT   4
@@ -158,6 +162,7 @@ CVPair FactoryDefaultCVs[] = {
   {CV_LV_DIM, 15},
   {CV_LR_DIM, 15},
   {CV_AUX1_DIM, 15},
+  {CV_SUB_VERSION,SUB_VERSION},
 
 // ONLY uncomment 1 CV_29_CONFIG line below as approprate
 //  {CV_29_CONFIG,                                      0},   // Short Address 14 Speed Steps
