@@ -21,6 +21,8 @@ Zum Digispark-Board wurde von mir eine kleine [Zusatzplatine](http://simandit.de
 Solch einen Dekoder mit dem Digispark-Board und der Zusatzplatine habe ich in einem [Packwagen](https://simandit.de/simwiki/doku.php?id=modellbahn:umbauten:pwg-daa) eingebaut.
 
 ## Dekoder für Lichtleiste
+![description](https://github.com/Sim-59/ATtiny-DCC-Function-Decoder/blob/main/images/FnDec_REKO-LED_k.png)
+
 Für den Einsatz in einer LED-Lichtleiste als Ersatz für die vorhandene Beleuchtung mit zwei Birnchen in vierachsigen [PIKO-DR-Rekowagen](https://simandit.de/simwiki/doku.php?id=modellbahn:umbauten:rekowagen) habe ich die den ATtiny85 zusätzlich mit auf die Beleuchtungsplatine gebracht. Die USB-Funktionalität ist entfallen, ebenso der dafür verwendete Bootloader. Die Wagen sind jetzt auf dem Programmiergleis konfigurierbar. Die Beleuchtung ist dimmbar.\
 Auf der Beleuchtungsplatine ist ein Steckverbinder für einen ISP-Programmer vorhanden.
 
