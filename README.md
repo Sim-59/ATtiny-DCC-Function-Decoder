@@ -26,29 +26,9 @@ Auf der Beleuchtungsplatine ist ein Steckverbinder für einen ISP-Programmer vor
 
 Folgende Funktionen sind möglich:
 - F0 schaltet richtungsabhängig PB0 (LV) und PB4 (LR), z.B. Schlusslichter beider Seiten
-  - PB4 (LR) kann auf eine andere Funktionstaste gemappt und damit einzeln geschaltet werden
-- F1 schaltet PB1 (AUX1), z.B. Innenraumbeleuchtung
-
-Jetzt sind folgenden Konfigurationsvariablen (CVs) sind vorhanden:  
-- CV1 DCC-Adresse, default 3 
-- CV7 Versionsnummer
-- CV8 Hersteller-ID
-  - Schreiben auf CV8 führt einen Decoder Reset mit Default-Werten aus
-- CV17/CV18 erweiterte DCC-Adresse (zusammen mit CV29-Bit5)
-- CV29 Konfigurationsbyte
-  - Bit0=1 Richtungsumkehr
-  - Bit1=1 28/128 Fahrstufen (default
-  - Bit5=1 erweiterte Adresse nutzen
-- CV33-CV46 Funktionsmapping für PB0 (LV), PB4 (LR), PB1 (AUX1)
-  - CV33 default 1, F0-Vorwärts steuert PB0 (LV, Ausgang Vorwärtsfahrt)
-  - CV34 default 2, F0-Rückwärts steuert PB4 (LR, Ausgang Rückwärtsfahrt), Mapping auf F1 ... F4 möglich
-  - CV35 default 4, F1 steuert PB1 (AUX1, z.B. Innenbeleuchtung), Mapping auf F0 ... F12 möglich
-- CV49, CV50 für Steuerung der Ausgänge PB0 und PB4 (Schlussbeleuchtung)
-  - Bit7=1 immer an
-  - Bit6=1 aus, wenn vorwärts
-   - Bit5=1 aus, wenn rückwärts
-- CV51, CV52, CV53 für Dimmung der Ausgänge PB0, PB1, PB4
-  - Bit0 ... Bit4 (0 ... 31), 0 wird auf 1 gesetzt
+  - LR (PB4) kann einer anderen Funktionstaste (F1 ... F4) zugewiesen und damit einzeln geschaltet werden
+- F1 schaltet AUX1 (PB1), z.B. Innenraumbeleuchtung, kann einer anderen Funktionstaste (F2 ... F12) zugewiesen werden
+- Bei LV und LR ist die Richtungsabhängigkeit konfigurierbar 
 
 ## Erweiterung 4 Ausgänge
 ### Digispark-Zusatzplatine
@@ -62,13 +42,12 @@ Für die 4-Port-Variante wurde auch eine [komplette Leiterplatte](https://simand
 ![description](https://github.com/Sim-59/ATtiny-DCC-Function-Decoder/blob/main/images/MuFuDec_Text_Func_k.jpg)
 
 Dieser 4. Port ist nicht über PWM nicht dimmbar, das unterstützt der ATtiny85 an PB3 nicht. Es wurde aber eine Software-Dimmung in der loop-Funktion realisiert. Dafür sollte der ATtiny mit 16 MHz betrieben werden.
-- F2 schaltet AUX2 (default), Funktionsmapping mit CV36 (default 8)
-- CV54 ist für die Dimmung
+- F2 schaltet AUX2 (default), kann einer anderen Funktionstaste (F1 ... F12) zugewiesen werden
 
 Es wird immer die Variante ohne Bootloader mit ISP-Programmierung verwendet. Ich habe teilweise Konflikte mit dem Bootloader festgestellt, die den Chip resetten und der Bootloader muss neu aufgespielt werden.\
-Die Dekoder-Hardware ohne das Digispark-Board hat für die ISP-Programmierung 6 Kontakteflächen.
+Diese Dekoder-Hardware hat für die ISP-Programmierung 6 Kontakteflächen.
 
-Die 4-Port-Hardware kann auch für die Software der 3-Port-Variante verwendet werden. Dazu ist der Anschluss ACK zu überbrücken, der letze Ausgang ist nicht verwendbar. 
+Die 4-Port-Hardware kann auch für die Software der **3-Port-Variante** verwendet werden. Der Anschluss ACK wird dann überbrückt, der Ausgang **AUX2** wird nicht angesteuert. 
 
 ## Installation
 Die Platine wird in der Arduino-IDE mit einem ISP-Programmer programmiert. Dafür sind an einer Seite Kontaktflächen angeordnet. Als erstes wird ein Bootloader programmiert. Die Vorgehensweise ist auf dieser [Wiki-Seite](https://simandit.de/simwiki/doku.php?id=weiteres:arduino:bootloader#attiny85) beschrieben.
