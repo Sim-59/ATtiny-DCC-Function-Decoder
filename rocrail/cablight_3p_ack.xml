@@ -1,1 +1,72 @@
+<decoder manu="Sim&IT" type="Function-3P+ACK" web="https://github.com/Sim-59/ATtiny-DCC-Function-Decoder">
+  <remark text=" REV 1.0 Dec 2026 by Michael Hochmuth"/>
+  <cvbyte nr="1" cat="address" desc="Primary Address" info="primary address 1 ... 127"/>
+  <cvbyte nr="7" cat="version" desc="Manufacturer Version No" info="read only"/>
+  <cvbyte nr="64" cat="version" desc="Sub Version No" info="Version of the release"/>
+  <cvbyte nr="8" cat="manufacturer" desc="Manufacturer ID" info="Write to this cv makes a factory reset"/>
+  <cvbyte nr="17" cat="address" desc="Extended address 1" info="default 192"/>
+  <cvbyte nr="18" cat="address" desc="Extended address 2" info="default 0"/>
+  <cvbyte nr="29" cat="config" desc="Configuration" info="Menu--&gt;DIP">
+    <adip id="cv29">
+      <dipgroup caption="Configuration" type="1" ori="1" mask="48">
+        <dipvalue name="Inverse direction" value="1"/>
+        <dipvalue name="Extended address with CV17/CV18" value="64"/>
+      </dipgroup>
+    </adip>
+  </cvbyte>
+  <cvbyte nr="33" cat="output assignment" desc="Assignment F0V" info="White, default 1">  
+     <adip id="cv33">
+      <dipgroup caption="Output" type="1" ori="1">
+        <dipvalue name="LR" value="2"/>
+        <dipvalue name="AUX1" value="4"/>
+      </dipgroup>
+    </adip>
+  </cvbyte>      
+  <cvbyte nr="34" cat="output assignment" dipid="cv33" desc="Assignment F0R" info="Menu-->DIP, default 2"/>
+  <cvbyte nr="35" cat="output assignment" dipid="cv33" desc="Assignment F1" info="Menu-->DIP, default 4"/>
+  <cvbyte nr="36" cat="output assignment" dipid="cv33" desc="Assignment F2" info="Menu-->DIP, default 8"/>
+  <cvbyte nr="37" cat="output assignment" dipid="cv33" desc="Assignment F3" info="Menu-->DIP, default 16"/>
+  <cvbyte nr="38" cat="output assignment" desc="Assignment F4" info="Menu-->DIP, default 4">
+     <adip id="cv38">
+      <dipgroup caption="Output" type="1" ori="1">
+        <dipvalue name="LR" value="64"/>
+        <dipvalue name="AUX1" value="128"/>
+      </dipgroup>
+    </adip>
+  </cvbyte>      
+  <cvbyte nr="39" cat="output assignment" desc="Assignment F5" info="Menu-->DIP">
+     <adip id="cv39">
+      <dipgroup caption="Output" type="1" ori="1">
+        <dipvalue name="AUX1" value="128"/>
+      </dipgroup>
+    </adip>
+  </cvbyte>      
+  <cvbyte nr="40" cat="output assignment" dipid="cv39" desc="Assignment F6" info="Menu-->DIP"/>
+  <cvbyte nr="41" cat="output assignment" dipid="cv39" desc="Assignment F7" info="Menu-->DIP"/>
+  <cvbyte nr="42" cat="output assignment" dipid="cv39" desc="Assignment F8" info="Menu-->DIP"/>
+  <cvbyte nr="43" cat="output assignment" desc="Assignment F9" info="Menu-->DIP">
+     <adip id="cv43">
+      <dipgroup caption="Output" type="1" ori="1">
+        <dipvalue name="AUX1" value="16"/>
+      </dipgroup>
+    </adip>
+  </cvbyte>      
+  <cvbyte nr="44" cat="output assignment" dipid="cv43" desc="Assignment F10" info="Menu-->DIP"/>
+  <cvbyte nr="45" cat="output assignment" dipid="cv43" desc="Assignment F11" info="Menu-->DIP"/>
+  <cvbyte nr="46" cat="output assignment" dipid="cv43" desc="Assignment F12" info="Menu-->DIP"/>
+  <cvbyte nr="49" cat="effects" desc="Effects output LV" info="Menu-->DIP. Effects output LV (front light, white), default 0">
+    <adip id="cv49">
+      <dipgroup caption="Light effects" type="0" ori="1">
+        <dipvalue name="none" value="0"/>
+        <dipvalue name="OFF if backward direction" value="32"/>
+        <dipvalue name="OFF if forward direction" value="64"/>
+        <dipvalue name="Independent of direction" value="128"/>
+      </dipgroup>  
+    </adip>
+  </cvbyte>      
+  <cvbyte nr="50" cat="effects" dipid="cv49" desc="Effects output LR" info="Menu-->DIP. Effects output LR (rear light, yellow), default 0"/>
+  <cvbyte nr="51" cat="dimming" desc="Dim value LV" info="5 bit for dimming the output"/>
+  <cvbyte nr="52" cat="dimming" desc="Dim value LR" info="5 bit for dimming the output"/>
+  <cvbyte nr="53" cat="dimming" desc="Dim value AUX1" info="5 bit for dimming the output"/>
 
+</decoder>
